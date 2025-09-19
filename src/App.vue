@@ -1,22 +1,21 @@
 <template>
   <div id="app">
-    <!-- Menu fixo no topo -->
     <Navbar />
-
-    <!-- Aqui vai aparecer a página selecionada pela rota -->
-    <router-view />
+    <main>
+      <router-view />
+    </main>
+    <Footer />
   </div>
 </template>
 
 <script setup>
-// importa o menu
 import Navbar from "./components/Navbar.vue";
+import Footer from "./components/Footer.vue";
 </script>
 
 <style>
-/* Reset simples */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+main {
+  padding-top: 60px; 
+  min-height: calc(100vh - 120px);
 }
 </style>

@@ -40,23 +40,22 @@
         <p>Total dos produtos: R$ {{ totalProdutos.toFixed(2) }}</p>
         <p>Frete: R$ {{ frete.toFixed(2) }}</p>
         <p><strong>Total: R$ {{ totalCompra.toFixed(2) }}</strong></p>
-        <button class="btn-finalizar" @click="finalizarCompra">Finalizar Compra</button>
+        <button class="btn-finalizar" @click="irParaConfirmar">Finalizar Compra</button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { useRouter } from "vue-router";
 import { ref, computed } from "vue";
+
+const router = useRouter();
 
 const produtos = ref([
   { id: 1, nome: "Ração Premium", preco: 89.9, imagem: "/src/assets/raçao_premium.jpeg", selecionado: true, quantidade: 1 },
   { id: 2, nome: "Coleira Estilosa", preco: 25.5, imagem: "/src/assets/coleira_estilosa.jpeg", selecionado: true, quantidade: 1 },
-  { id: 3, nome: "Brinquedo Cachorro", preco: 15.0, imagem: "/src/assets/brinquedo_cachorro.jpeg", selecionado: false, quantidade: 1 },
-  { id: 1, nome: "Ração Premium", preco: 89.9, imagem: "/src/assets/raçao_premium.jpeg", selecionado: true, quantidade: 1 },
-  { id: 2, nome: "Coleira Estilosa", preco: 25.5, imagem: "/src/assets/coleira_estilosa.jpeg", selecionado: true, quantidade: 1 },
-  { id: 1, nome: "Ração Premium", preco: 89.9, imagem: "/src/assets/raçao_premium.jpeg", selecionado: true, quantidade: 1 },
-  { id: 2, nome: "Coleira Estilosa", preco: 25.5, imagem: "/src/assets/coleira_estilosa.jpeg", selecionado: true, quantidade: 1 },
+  { id: 3, nome: "Brinquedo Cachorro", preco: 15.0, imagem: "/src/assets/brinquedo_cachorro.jpeg", selecionado: false, quantidade: 1 }
 ]);
 
 const frete = ref(15.0);
@@ -75,12 +74,12 @@ function removerItem(id) {
   produtos.value = produtos.value.filter(p => p.id !== id);
 }
 
-function finalizarCompra() {
+function irParaConfirmar() {
   if (totalItensSelecionados.value === 0) {
     alert("Selecione pelo menos um produto!");
     return;
   }
-  alert(`Compra finalizada!\nTotal: R$ ${totalCompra.value.toFixed(2)}`);
+  router.push("/confirmarcompra"); 
 }
 </script>
 

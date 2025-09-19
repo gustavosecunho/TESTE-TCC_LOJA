@@ -18,10 +18,36 @@
     <transition name="slide">
       <div v-if="menuAberto" class="menu-overlay" @click.self="fecharMenu">
         <div class="menu-list">
-          <router-link to="/produtos" class="menu-item" @click="fecharMenu">Produtos</router-link>
-          <router-link to="/carrinho" class="menu-item" @click="fecharMenu">Carrinho</router-link>
-          <router-link to="/cadastro" class="menu-item" @click="fecharMenu">Cadastro</router-link>
-          <router-link to="/login" class="menu-item" @click="fecharMenu">Conectar-se</router-link>
+          <!-- Links do menu -->
+          <div class="menu-items">
+            <router-link to="/produtos" class="menu-item" @click="fecharMenu">Produtos</router-link>
+            <router-link to="/carrinho" class="menu-item" @click="fecharMenu">Carrinho</router-link>
+            <router-link to="/cadastro" class="menu-item" @click="fecharMenu">Cadastro</router-link>
+            <router-link to="/login" class="menu-item" @click="fecharMenu">Conectar-se</router-link>
+            <router-link to="/vendas" class="menu-item" @click="fecharMenu">Vendas</router-link>
+            <router-link to="/vendas-prazo" class="menu-item" @click="fecharMenu">Vendas Prazo</router-link>
+            <router-link to="/estoque" class="menu-item" @click="fecharMenu">Estoque</router-link>
+          </div>
+
+          <!-- Redes sociais (fica no final da faixa) -->
+          <div class="social-section">
+            <p class="social-title">REDES SOCIAIS</p>
+            <br>
+            <div class="social-buttons">
+              <a href="https://instagram.com" target="_blank">
+                <img src="/src/assets/instagram.png" alt="Instagram" />
+              </a>
+              <a href="https://facebook.com" target="_blank">
+                <img src="/src/assets/facebook.png" alt="Facebook" />
+              </a>
+              <a href="mailto:exemplo@email.com">
+                <img src="/src/assets/o-email.png" alt="Email" />
+              </a>
+              <a href="https://wa.me/5599999999999" target="_blank">
+                <img src="/src/assets/whatsapp.png" alt="WhatsApp" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </transition>
@@ -39,7 +65,7 @@ function buscar() {
 }
 
 function toggleMenu(event) {
-  event.stopPropagation(); // evita fechar imediatamente
+  event.stopPropagation();
   menuAberto.value = !menuAberto.value;
 }
 
@@ -47,7 +73,6 @@ function fecharMenu() {
   menuAberto.value = false;
 }
 
-// Fecha o menu ao clicar fora
 function handleClickOutside(event) {
   const menu = document.querySelector(".menu-overlay");
   const btn = document.querySelector(".menu-btn");
@@ -133,19 +158,18 @@ onBeforeUnmount(() => {
   height: 40px;
   display: flex;
   align-items: center;
-  justify-content: center;  /* centraliza horizontalmente */
-  border: 2px solid transparent; /* borda inicial invisível */
-  border-radius: 8px;            /* arredonda os cantos */
-  transition: border-color 0.3s;       /* transição suave */
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: border-color 0.3s;
   cursor: pointer;
 }
 
 .menu-btn:hover {
-  border-color: white;            /* aparece a borda branca ao passar o mouse */
+  border-color: white;
 }
 
-
-/* Menu lateral ocupando faixa */
+/* Menu lateral */
 .menu-overlay {
   position: fixed;
   top: 60px; /* abaixo da navbar */
@@ -159,24 +183,60 @@ onBeforeUnmount(() => {
   z-index: 999;
 }
 
-
-
 .menu-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px 0; 
+}
+
+.menu-items {
   display: flex;
   flex-direction: column;
   gap: 15px;
   margin-top: 20px;
 }
 
-.menu-list a {
+.menu-items a {
   color: white;
   text-decoration: none;
   padding: 10px;
   border-radius: 5px;
 }
 
-.menu-list a:hover {
+.menu-items a:hover {
   background: #444;
+}
+
+/* Redes sociais sempre no final */
+.social-section {
+  text-align: center;
+  padding: 20px 0; /* mesmo espaço em cima e embaixo */
+  border-top: 1px solid #444;
+}
+
+.social-title {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center; /* centraliza os botões */
+  gap: 10px;
+}
+
+.social-buttons img {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.social-buttons img:hover {
+  transform: scale(1.1);
 }
 
 /* Transição suave do menu */
@@ -188,6 +248,4 @@ onBeforeUnmount(() => {
 .slide-leave-to {
   transform: translateX(100%);
 }
-
-
 </style>
